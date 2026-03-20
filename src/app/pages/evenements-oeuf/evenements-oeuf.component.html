@@ -1,0 +1,66 @@
+<div class="page-card">
+  <h2>Événements oeufs</h2>
+
+  <form (ngSubmit)="submit()">
+    <div class="form-grid">
+      <label>Lot
+        <select [(ngModel)]="form.lot_id" name="lot_id" required>
+          <option value="">-- Sélectionner --</option>
+          @for (l of lots; track l.id) { <option [value]="l.id">{{ l.race_nom }} — {{ l.date_acquisition | date:'dd/MM/yyyy' }}</option> }
+        </select>
+      </label>
+      <label>Date <input [(ngModel)]="form.date_evenement" name="date_evenement" type="date" required /></label>
+      <label>Oeufs éclos <input [(ngModel)]="form.nombre_eclos" name="nombre_eclos" type="number" min="0" /></label>
+      <label>Oeufs perdus <input [(ngModel)]="form.nombre_perdus" name="nombre_perdus" type="number" min="0" /></label>
+    </div>
+    <div style="display:flex;gap:.5rem">
+      <button class="btn btn-primary" type="submit">{{ editId ? 'Modifier' : 'Ajouter' }}</button>
+      @if (editId) { <button class="btn btn-secondary" type="button" (click)="reset()">Annuler</button> }
+    </div>
+  </form>
+
+  @if (lotCreeMsg) {
+    <div class="msg-success">{{ lotCreeMsg }}</div>
+  }
+
+  <div style="margin-top:1.5rem;display:flex;align-items:center;gap:.75rem">
+    <label style="flex-direction:row;align-items:center;gap:.5rem;margin:0">
+      Filtrer par lot :
+      <select [(ngModel)]="filterLotId" (ngModelChange)="load()" style="min-width:180px">
+        <option [ngValue]="null">Tous</option>
+        @for (l of lots; track l.id) { <option [value]="l.id">{{ l.race_nom }} — {{ l.date_acquisition | date:'dd/MM/yyyy' }}</option> }
+      </select>
+    </label>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Lot</th>
+        <th>Date</th>
+        <th>Éclos</th>
+        <th>Perdus</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (e of evenements; track e.id) {
+        <tr>
+          <td>{{ lotNom(e.lot_id) }}</td>
+          <td>{{ e.date_evenement | date:'dd/MM/yyyy' }}</td>
+          <td>{{ e.nombre_eclos }}</td>
+          <td>{{ e.nombre_perdus }}</td>
+          <td class="actions">
+            @if (e.nombre_eclos > 0) {
+              <button class="btn btn-primary" (click)="creerLotDepuisEclos(e)">Créer lot</button>
+            }
+            <button class="btn btn-secondary" (click)="edit(e)">Modifier</button>
+            <button class="btn btn-danger" (click)="delete(e.id)">Supprimer</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="5" class="empty">Aucun événement enregistré.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

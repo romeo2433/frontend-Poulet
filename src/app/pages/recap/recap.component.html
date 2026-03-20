@@ -1,0 +1,60 @@
+<div class="page-card">
+  <h2>Récapitulatif à une date donnée</h2>
+
+  <div style="display:flex;align-items:flex-end;gap:1rem;margin-bottom:1.5rem">
+    <label>Date de référence <input [(ngModel)]="date" type="date" /></label>
+    <button class="btn btn-primary" (click)="charger()">Calculer</button>
+  </div>
+
+  @if (loaded) {
+    @if (data.length === 0) {
+      <p class="empty">Aucun lot trouvé.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Race</th>
+            <th>Provenance</th>
+            <th>Poulets total</th>
+            <th>Vivants</th>
+            <th>Morts</th>
+            <th>Oeufs</th>
+            <th>Poids moy. (g)</th>
+            <th>Prix achat (Ar)</th>
+            <th>Coût nourrit. (Ar)</th>
+            <th>Vente poulets (Ar)</th>
+            <th>Vente oeufs (Ar)</th>
+            <th>CA (Ar)</th>
+            <th>Bénéfice (Ar)</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of data; track r.lot_id) {
+            <tr>
+              <td>{{ r.race_nom }}</td>
+              <td>{{ r.provenance }}</td>
+              <td>{{ r.nombre_poulets }}</td>
+              <td>{{ r.poulets_vivants }}</td>
+              <td>{{ r.total_morts }}</td>
+              <td>{{ r.total_oeufs }}</td>
+              <td>{{ r.poids_moyen }}</td>
+              <td>{{ r.prix_achat }}</td>
+              <td>{{ r.cout_nourriture }}</td>
+              <td>{{ r.vente_poulets }}</td>
+              <td>{{ r.vente_oeufs }}</td>
+              <td><strong>{{ r.chiffre_affaires }}</strong></td>
+              <td [style.color]="r.benefice >= 0 ? '#16a34a' : '#dc2626'"><strong>{{ r.benefice }}</strong></td>
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="11" style="text-align:right;font-weight:600;padding:.75rem .85rem">Total</td>
+            <td><strong>{{ totalCA() }} Ar</strong></td>
+            <td [style.color]="totalBenefice() >= '0' ? '#16a34a' : '#dc2626'"><strong>{{ totalBenefice() }} Ar</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+    }
+  }
+</div>
